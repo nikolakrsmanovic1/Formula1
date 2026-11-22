@@ -21,4 +21,7 @@ interface F1DataSource {
     /** Broj osvojenih titula (trazi dosta poziva, pa se ucitava odvojeno od ostale statistike). */
     suspend fun driverTitles(driverId: String): Int
     suspend fun teamTitles(teamId: String): Int
+
+    /** Unapred ucita sampione svih zavrsenih sezona, da titule kasnije stignu odmah. */
+    suspend fun prefetchChampions()
 }

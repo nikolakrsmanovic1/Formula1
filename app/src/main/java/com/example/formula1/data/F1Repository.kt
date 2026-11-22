@@ -1,6 +1,7 @@
 package com.example.formula1.data
 
 import com.example.formula1.data.source.F1DataSource
+import com.example.formula1.model.DataException
 import com.example.formula1.model.DriverStanding
 import com.example.formula1.model.DriverStats
 import com.example.formula1.model.Race
@@ -48,6 +49,18 @@ class F1Repository(private val source: F1DataSource) {
     suspend fun getTeamStats(teamId: String): TeamStats {
         val cache = teamStatsCache.getOrPut(teamId) { TimedCache(STATS_TTL_MILLIS) }
         return cache.get() ?: source.teamStats(teamId).also { cache.put(it) }
+    }
+
+    /** Poziva se pri pokretanju aplikacije: ucita ono sto ce ekrani prvo trebati. */
+    suspend fun warmUp() {
+        try {
+            getRaces()
+            getDriverStandings()
+            getTeamStandings()
+            source.prefetchChampions()
+        } catch (e: DataException) {
+            // Nije bitno: ekrani ce sami probati ponovo kad ih korisnik otvori.
+        }
     }
 
     private val driverTitlesCache = HashMap<String, TimedCache<Int>>()

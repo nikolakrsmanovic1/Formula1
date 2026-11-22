@@ -27,6 +27,7 @@ import retrofit2.HttpException
 import java.io.IOException
 import java.text.ParseException
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Locale
 import java.util.TimeZone
 import kotlin.coroutines.cancellation.CancellationException
@@ -132,27 +133,33 @@ class RemoteF1DataSource(
      */
     override suspend fun driverTitles(driverId: String): Int = call {
         countTitles("drivers/$driverId/seasons.json", FIRST_DRIVER_SEASON) { season ->
-            champion("d$season", driverChampions, season) {
-                val first = limiter.withPermit {
-                    delay(PAUSE_MILLIS)
-                    api.getDriverStandingsAt("$season/driverstandings.json", 1)
-                }.mrData?.table?.lists.orEmpty().firstOrNull()?.standings.orEmpty().firstOrNull()
-                first?.driver?.driverId.orEmpty()
-            } == driverId
+            loadDriverChampion(season) == driverId
         }
     }
 
     override suspend fun teamTitles(teamId: String): Int = call {
         countTitles("constructors/$teamId/seasons.json", FIRST_TEAM_SEASON) { season ->
-            champion("t$season", teamChampions, season) {
-                val first = limiter.withPermit {
-                    delay(PAUSE_MILLIS)
-                    api.getConstructorStandingsAt("$season/constructorstandings.json", 1)
-                }.mrData?.table?.lists.orEmpty().firstOrNull()?.standings.orEmpty().firstOrNull()
-                first?.constructor?.constructorId.orEmpty()
-            } == teamId
+            loadTeamChampion(season) == teamId
         }
     }
+
+    private suspend fun loadDriverChampion(season: String): String =
+        champion("d$season", driverChampions, season) {
+            val first = limiter.withPermit {
+                delay(PAUSE_MILLIS)
+                api.getDriverStandingsAt("$season/driverstandings.json", 1)
+            }.mrData?.table?.lists.orEmpty().firstOrNull()?.standings.orEmpty().firstOrNull()
+            first?.driver?.driverId.orEmpty()
+        }
+
+    private suspend fun loadTeamChampion(season: String): String =
+        champion("t$season", teamChampions, season) {
+            val first = limiter.withPermit {
+                delay(PAUSE_MILLIS)
+                api.getConstructorStandingsAt("$season/constructorstandings.json", 1)
+            }.mrData?.table?.lists.orEmpty().firstOrNull()?.standings.orEmpty().firstOrNull()
+            first?.constructor?.constructorId.orEmpty()
+        }
 
     /** Sampion sezone: iz memorije, pa iz trajnog pamcenja, a tek onda sa interneta. */
     private suspend fun champion(
@@ -165,6 +172,23 @@ class RemoteF1DataSource(
         val value = store.get(key) ?: load().also { store.put(key, it) }
         memory[season] = value
         return value
+    }
+
+    override suspend fun prefetchChampions() = call {
+        val unfinished = unfinishedSeason()
+        val thisYear = Calendar.getInstance(TimeZone.getTimeZone("UTC")).get(Calendar.YEAR)
+        val seasons = (FIRST_DRIVER_SEASON..thisYear).map { it.toString() }.filter { it != unfinished }
+        // U manjim grupama, da ekran koji korisnik otvori ne ceka iza stotine upita u redu
+        for (group in seasons.chunked(PREFETCH_GROUP)) {
+            coroutineScope {
+                group.map { season ->
+                    async {
+                        loadDriverChampion(season)
+                        if (season.toInt() >= FIRST_TEAM_SEASON) loadTeamChampion(season)
+                    }
+                }.awaitAll()
+            }
+        }
     }
 
     private val driverChampions = HashMap<String, String>()
@@ -289,6 +313,7 @@ class RemoteF1DataSource(
         const val LIMIT_ALL = 100
         const val MAX_PARALLEL_CALLS = 3
         const val TAG = "F1"
+        const val PREFETCH_GROUP = 4
         const val FIRST_DRIVER_SEASON = 1950
         const val FIRST_TEAM_SEASON = 1958
         const val PAUSE_MILLIS = 400L
