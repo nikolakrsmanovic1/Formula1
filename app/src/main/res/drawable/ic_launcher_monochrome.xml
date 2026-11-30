@@ -5,54 +5,70 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:scaleX="0.62"
-        android:scaleY="0.62"
-        android:translateX="54.0"
-        android:translateY="24.24">
-        <group
-            android:pivotX="0"
-            android:pivotY="48"
-            android:rotation="18.0">
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M-20,22h4.6a2,2 0 0 1 2,2v12a2,2 0 0 1 -2,2h-4.6a2,2 0 0 1 -2,-2v-12a2,2 0 0 1 2,-2z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M15.4,22h4.6a2,2 0 0 1 2,2v12a2,2 0 0 1 -2,2h-4.6a2,2 0 0 1 -2,-2v-12a2,2 0 0 1 2,-2z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M-23.3,62h7.1a2.2,2.2 0 0 1 2.2,2.2v15.6a2.2,2.2 0 0 1 -2.2,2.2h-7.1a2.2,2.2 0 0 1 -2.2,-2.2v-15.6a2.2,2.2 0 0 1 2.2,-2.2z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M16.2,62h7.1a2.2,2.2 0 0 1 2.2,2.2v15.6a2.2,2.2 0 0 1 -2.2,2.2h-7.1a2.2,2.2 0 0 1 -2.2,-2.2v-15.6a2.2,2.2 0 0 1 2.2,-2.2z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M-2.6,4h5.2l3,28h-11.2z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M-5.6,30h11.2l3.6,18l4,15l-2.4,17h-21.6l-2.4,-17l4,-15z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M-20,4h40v5h-40z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M-21.5,2h2.2v12h-2.2z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M19.3,2h2.2v12h-2.2z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M-17,86h34v6h-34z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M-18.6,83h2.2v14h-2.2z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M16.4,83h2.2v14h-2.2z" />
-            <path
-                android:fillColor="@color/black"
-                android:pathData="M-2.6,47a2.6,2.6 0 1 0 5.2,0a2.6,2.6 0 1 0 -5.2,0z" />
-        </group>
-    </group>
+    <path
+        android:pathData="M38.44,69.56A22,22 0 1 1 69.56,69.56"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.5" />
+    <path
+        android:pathData="M34.91,73.09L32.43,75.57"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M28.32,62.34L24.99,63.43"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M27.33,49.78L23.88,49.23"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M32.16,38.13L29.32,36.07"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M41.74,29.94L40.15,26.82"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M54.00,27.00L54.00,23.50"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M66.26,29.94L67.85,26.82"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M75.84,38.13L78.68,36.07"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M80.67,49.78L84.12,49.23"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M79.68,62.34L83.01,63.43"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M73.09,73.09L75.57,75.57"
+        android:strokeColor="@color/gauge_mono"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:fillColor="@color/gauge_mono"
+        android:pathData="M69.43,44.73L54.98,55.63L49.71,56.58L53.02,52.37z" />
+    <path
+        android:fillColor="@color/gauge_mono"
+        android:pathData="M46.80,75.50h3.6v3.6h-3.6zM54.00,75.50h3.6v3.6h-3.6zM50.40,79.10h3.6v3.6h-3.6zM57.60,79.10h3.6v3.6h-3.6z" />
 </vector>

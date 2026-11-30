@@ -13,9 +13,8 @@
                 android:endX="0"
                 android:endY="108"
                 android:type="linear">
-                <item android:color="@color/icon_bg_top" android:offset="0.0" />
-                <item android:color="@color/icon_bg_mid" android:offset="0.55" />
-                <item android:color="@color/icon_bg_end" android:offset="1.0" />
+                <item android:color="@color/gauge_bg_top" android:offset="0.0" />
+                <item android:color="@color/gauge_bg_bottom" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
@@ -26,20 +25,9 @@
                 android:centerY="54"
                 android:gradientRadius="50"
                 android:type="radial">
-                <item android:color="@color/icon_glow_start" android:offset="0.0" />
-                <item android:color="@color/icon_glow_end" android:offset="1.0" />
+                <item android:color="@color/gauge_glow_start" android:offset="0.0" />
+                <item android:color="@color/gauge_glow_end" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
-    <path
-        android:fillColor="@color/icon_stripe_red"
-        android:pathData="M-20,125L40,-15L62,-15L2,125z" />
-    <path
-        android:fillColor="@color/icon_stripe_white"
-        android:pathData="M70,125L124,0L132,0L78,125z" />
-    <path
-        android:pathData="M16,54a38,38 0 1 0 76,0a38,38 0 1 0 -76,0z"
-        android:strokeColor="@color/icon_ring"
-        android:strokeLineCap="butt"
-        android:strokeWidth="0.8" />
 </vector>
