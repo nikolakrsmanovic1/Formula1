@@ -13,6 +13,12 @@ object ServiceLocator {
         store = PrefsChampionStore(context)
     }
 
+    val authRepository: com.example.formula1.data.auth.AuthRepository by lazy {
+        com.example.formula1.data.auth.AuthRepository(
+            com.example.formula1.data.auth.FirebaseAuthDataSource()
+        )
+    }
+
     val repository: F1Repository by lazy {
         F1Repository(RemoteF1DataSource(JolpicaClient.api, store))
     }

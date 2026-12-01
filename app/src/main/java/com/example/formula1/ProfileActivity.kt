@@ -5,9 +5,17 @@ import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import com.example.formula1.data.ServiceLocator
+import com.example.formula1.viewmodel.AuthViewModel
+import com.example.formula1.viewmodel.ViewModelFactory
 
 class ProfileActivity : AppCompatActivity() {
+
+    private val viewModel: AuthViewModel by viewModels {
+        ViewModelFactory { AuthViewModel(ServiceLocator.authRepository) }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,8 +43,16 @@ class ProfileActivity : AppCompatActivity() {
             }
         }
 
+        // Ime i e-mail prijavljenog korisnika
+        viewModel.currentUser()?.let { user ->
+            findViewById<TextView>(R.id.tvProfileName).text =
+                user.name.ifBlank { getString(R.string.profile_name) }
+            findViewById<TextView>(R.id.tvProfileEmail).text = user.email
+        }
+
         // Odjavi se -> Prijava (briše istoriju ekrana)
         findViewById<View>(R.id.btnLogout).setOnClickListener {
+            viewModel.logout()
             val intent = Intent(this, LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)

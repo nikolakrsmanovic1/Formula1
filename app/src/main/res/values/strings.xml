@@ -135,4 +135,17 @@
     <string name="session_sprint">Sprint</string>
     <string name="session_qualifying">Kvalifikacije</string>
     <string name="session_race">Trka</string>
+
+    <!-- Prijava / registracija (Firebase) -->
+    <string name="error_email_invalid">Unesi ispravnu e-mail adresu</string>
+    <string name="auth_error_invalid">Pogrešan e-mail ili lozinka</string>
+    <string name="auth_error_email_in_use">Nalog sa ovom e-mail adresom već postoji</string>
+    <string name="auth_error_weak_password">Lozinka je preslaba</string>
+    <string name="auth_error_network">Nema veze sa internetom</string>
+    <string name="auth_error_unknown">Došlo je do greške. Pokušaj ponovo.</string>
+    <string name="error_name_short">Ime mora imati bar 2 slova</string>
+    <string name="error_name_invalid">Ime može sadržati samo slova, razmak, tačku, apostrof i crticu</string>
+    <string name="error_password_long">Lozinka može imati najviše 64 karaktera</string>
+    <string name="error_password_spaces">Lozinka ne sme sadržati razmake</string>
+    <string name="error_password_weak">Lozinka mora imati bar jedno slovo i jednu cifru</string>
 </resources>
