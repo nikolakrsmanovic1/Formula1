@@ -1,6 +1,6 @@
 [versions]
 googleServices = "4.6.0"
-firebaseBom = "35.2.0"
+firebaseBom = "34.19.0"
 agp = "9.4.1"
 coreKtx = "1.19.1"
 junit = "4.13.2"
