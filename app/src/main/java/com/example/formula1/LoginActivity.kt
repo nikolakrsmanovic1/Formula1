@@ -2,7 +2,6 @@ package com.example.formula1
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Patterns
 import android.view.View
 import android.widget.EditText
 import android.widget.Toast
@@ -10,6 +9,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.example.formula1.data.ServiceLocator
 import com.example.formula1.viewmodel.AuthState
+import com.example.formula1.viewmodel.AuthValidator
 import com.example.formula1.viewmodel.AuthViewModel
 import com.example.formula1.viewmodel.ViewModelFactory
 
@@ -30,6 +30,9 @@ class LoginActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_login)
         applyInsets()
+
+        findViewById<EditText>(R.id.etEmail).clearErrorOnTyping()
+        findViewById<EditText>(R.id.etPassword).clearErrorOnTyping()
 
         val button = findViewById<View>(R.id.btnLogin)
         button.setOnClickListener {
@@ -60,23 +63,11 @@ class LoginActivity : AppCompatActivity() {
     private fun validate(): Boolean {
         val email = findViewById<EditText>(R.id.etEmail)
         val password = findViewById<EditText>(R.id.etPassword)
-        var ok = true
-
-        email.error = null
-        if (email.text.isNullOrBlank()) {
-            email.error = getString(R.string.error_required)
-            ok = false
-        } else if (!Patterns.EMAIL_ADDRESS.matcher(email.text.toString().trim()).matches()) {
-            email.error = getString(R.string.error_email_invalid)
-            ok = false
-        }
-
-        password.error = null
-        if (password.text.isNullOrEmpty()) {
-            password.error = getString(R.string.error_required)
-            ok = false
-        }
-        return ok
+        val emailOk = email.showError(AuthValidator.email(email.text.toString()))
+        val passwordOk = password.showError(AuthValidator.loginPassword(password.text.toString()))
+        // Fokus na prvo polje koje nije u redu
+        if (!emailOk) email.requestFocus() else if (!passwordOk) password.requestFocus()
+        return emailOk && passwordOk
     }
 
     private fun openHome() {

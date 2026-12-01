@@ -59,6 +59,37 @@ fun View.setVisible(visible: Boolean) {
 }
 
 /** Poruka za gresku, na osnovu vrste greske koju javi ViewModel. */
+fun fieldErrorMessageRes(error: com.example.formula1.viewmodel.FieldError): Int = when (error) {
+    com.example.formula1.viewmodel.FieldError.REQUIRED -> R.string.error_required
+    com.example.formula1.viewmodel.FieldError.NAME_TOO_SHORT -> R.string.error_name_short
+    com.example.formula1.viewmodel.FieldError.NAME_INVALID -> R.string.error_name_invalid
+    com.example.formula1.viewmodel.FieldError.EMAIL_INVALID -> R.string.error_email_invalid
+    com.example.formula1.viewmodel.FieldError.PASSWORD_TOO_SHORT -> R.string.error_password_short
+    com.example.formula1.viewmodel.FieldError.PASSWORD_TOO_LONG -> R.string.error_password_long
+    com.example.formula1.viewmodel.FieldError.PASSWORD_HAS_SPACES -> R.string.error_password_spaces
+    com.example.formula1.viewmodel.FieldError.PASSWORD_WEAK -> R.string.error_password_weak
+    com.example.formula1.viewmodel.FieldError.PASSWORD_MISMATCH -> R.string.error_password_mismatch
+}
+
+/**
+ * Prikazuje (ili brise) gresku uz polje. Cim korisnik ponovo krene da kuca, greska nestaje.
+ * Vraca true ako je polje u redu.
+ */
+fun android.widget.EditText.showError(error: com.example.formula1.viewmodel.FieldError?): Boolean {
+    this.error = error?.let { context.getString(fieldErrorMessageRes(it)) }
+    return error == null
+}
+
+fun android.widget.EditText.clearErrorOnTyping() {
+    addTextChangedListener(object : android.text.TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+            error = null
+        }
+        override fun afterTextChanged(s: android.text.Editable?) = Unit
+    })
+}
+
 fun authErrorMessageRes(error: com.example.formula1.model.AuthError): Int = when (error) {
     com.example.formula1.model.AuthError.INVALID_CREDENTIALS -> R.string.auth_error_invalid
     com.example.formula1.model.AuthError.EMAIL_IN_USE -> R.string.auth_error_email_in_use

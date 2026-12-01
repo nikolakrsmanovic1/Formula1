@@ -143,4 +143,9 @@
     <string name="auth_error_weak_password">Lozinka je preslaba</string>
     <string name="auth_error_network">Nema veze sa internetom</string>
     <string name="auth_error_unknown">Došlo je do greške. Pokušaj ponovo.</string>
+    <string name="error_name_short">Ime mora imati bar 2 slova</string>
+    <string name="error_name_invalid">Ime može sadržati samo slova, razmak, tačku, apostrof i crticu</string>
+    <string name="error_password_long">Lozinka može imati najviše 64 karaktera</string>
+    <string name="error_password_spaces">Lozinka ne sme sadržati razmake</string>
+    <string name="error_password_weak">Lozinka mora imati bar jedno slovo i jednu cifru</string>
 </resources>
