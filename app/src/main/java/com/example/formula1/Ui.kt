@@ -59,6 +59,14 @@ fun View.setVisible(visible: Boolean) {
 }
 
 /** Poruka za gresku, na osnovu vrste greske koju javi ViewModel. */
+fun authErrorMessageRes(error: com.example.formula1.model.AuthError): Int = when (error) {
+    com.example.formula1.model.AuthError.INVALID_CREDENTIALS -> R.string.auth_error_invalid
+    com.example.formula1.model.AuthError.EMAIL_IN_USE -> R.string.auth_error_email_in_use
+    com.example.formula1.model.AuthError.WEAK_PASSWORD -> R.string.auth_error_weak_password
+    com.example.formula1.model.AuthError.NETWORK -> R.string.auth_error_network
+    com.example.formula1.model.AuthError.UNKNOWN -> R.string.auth_error_unknown
+}
+
 fun errorMessageRes(kind: ErrorKind): Int = when (kind) {
     ErrorKind.NETWORK -> R.string.error_network
     ErrorKind.SERVER -> R.string.error_server
