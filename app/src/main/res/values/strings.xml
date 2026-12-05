@@ -59,7 +59,7 @@
     <string name="tab_teams">Timovi</string>
 
     <!-- 6 Detalj trke -->
-    <string name="detail_image">Slika staze</string>
+    <string name="desc_track_image">Slika staze</string>
     <string name="detail_location">Grad, država, runda</string>
     <string name="btn_results">Rezultati</string>
 

@@ -48,9 +48,8 @@ class StandingsAdapter(
         holder.subtitle.text = item.subtitle
         holder.points.text = pointsText(context, item.points)
 
-        // Slika samo u listi vozaca (za timove jos nema slika)
-        holder.photo.setVisible(item.isDriver)
-        if (item.isDriver) holder.photo.showDriverPhoto(item.id)
+        // Slika vozaca ili logo tima, zavisno od taba
+        if (item.isDriver) holder.photo.showDriverPhoto(item.id) else holder.photo.showTeamLogo(item.id)
 
         // Zvezdica samo uz omiljenog vozaca (ne u listi timova)
         holder.favoriteStar.setVisible(item.isDriver && Favorites.getId(context) == item.id)

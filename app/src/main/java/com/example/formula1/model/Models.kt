@@ -17,7 +17,8 @@ data class Race(
     val locality: String,
     val country: String,
     val startMillis: Long,
-    val sessions: List<RaceSession>
+    val sessions: List<RaceSession>,
+    val circuitId: String = ""
 )
 
 /** Vozac u poretku sampionata. */

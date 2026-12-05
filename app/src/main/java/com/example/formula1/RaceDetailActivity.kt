@@ -56,6 +56,7 @@ class RaceDetailActivity : AppCompatActivity() {
             is UiState.Success -> {
                 val race = state.data
                 title.text = race.name
+                findViewById<android.widget.ImageView>(R.id.imgTrack).showTrackImage(race.circuitId)
                 location.text = getString(R.string.detail_location_format, race.locality, race.country, race.round)
             }
             is UiState.Empty -> {

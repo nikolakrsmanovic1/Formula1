@@ -74,14 +74,14 @@
             android:layout_height="wrap_content"
             android:padding="@dimen/spacing_xl">
 
-            <TextView
-                android:id="@+id/tvTrackImage"
-                style="@style/TextBodyLarge"
+            <ImageView
+                android:id="@+id/imgTrack"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/track_image_height"
                 android:background="@drawable/bg_card"
-                android:gravity="center"
-                android:text="@string/detail_image"
+                android:clipToOutline="true"
+                android:contentDescription="@string/desc_track_image"
+                android:scaleType="fitCenter"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -95,7 +95,7 @@
                 android:text="@string/detail_location"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvTrackImage" />
+                app:layout_constraintTop_toBottomOf="@id/imgTrack" />
 
             <include
                 android:id="@+id/sessionRow1"
