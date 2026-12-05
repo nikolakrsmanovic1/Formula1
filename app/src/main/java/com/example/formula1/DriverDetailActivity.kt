@@ -92,6 +92,7 @@ class DriverDetailActivity : AppCompatActivity() {
     }
 
     private fun showProfile(driver: DriverStanding) {
+        findViewById<android.widget.ImageView>(R.id.imgDriverPhoto).showDriverPhoto(driver.driverId)
         findViewById<TextView>(R.id.tvDriverName).text = driver.fullName
         findViewById<TextView>(R.id.tvDriverTeam).text = driver.teamName
         findViewById<TextView>(R.id.tvDriverNumber).text =

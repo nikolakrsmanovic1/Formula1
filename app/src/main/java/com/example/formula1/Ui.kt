@@ -163,6 +163,9 @@ fun Activity.bindDriverRow(rowId: Int, item: StandingItem) {
     val positionView = row.findViewById<TextView>(R.id.tvPosition)
     positionView.text = positionText(this, item.position)
     positionView.setTextColor(ContextCompat.getColor(this, positionColorRes(item.position)))
+    val photo = row.findViewById<android.widget.ImageView>(R.id.ivDriverPhoto)
+    photo.setVisible(item.isDriver)
+    if (item.isDriver) photo.showDriverPhoto(item.id)
     row.findViewById<TextView>(R.id.tvDriverName).text = item.title
     row.findViewById<TextView>(R.id.tvDriverTeam).text = item.subtitle
     row.findViewById<TextView>(R.id.tvPoints).text = pointsText(this, item.points)

@@ -85,6 +85,7 @@
                 android:layout_width="@dimen/driver_photo_size"
                 android:layout_height="@dimen/driver_photo_size"
                 android:background="@drawable/bg_avatar"
+                android:clipToOutline="true"
                 android:contentDescription="@string/desc_driver_photo"
                 android:padding="@dimen/driver_photo_padding"
                 android:src="@drawable/ic_user"
