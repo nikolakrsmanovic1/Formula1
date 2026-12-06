@@ -257,7 +257,8 @@ class RemoteF1DataSource(
             locality = circuit?.location?.locality.orEmpty(),
             country = circuit?.location?.country.orEmpty(),
             startMillis = start,
-            sessions = sessions
+            sessions = sessions,
+            circuitId = circuit?.circuitId.orEmpty()
         )
     }
 

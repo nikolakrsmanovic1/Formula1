@@ -86,6 +86,7 @@ class TeamDetailActivity : AppCompatActivity() {
     }
 
     private fun showProfile(data: TeamProfile) {
+        findViewById<android.widget.ImageView>(R.id.imgTeamLogo).showTeamLogo(data.team.teamId)
         findViewById<TextView>(R.id.tvTeamName).text = data.team.name
         findViewById<TextView>(R.id.tvTeamSubtitle).text = data.team.nationality
         findViewById<TextView>(R.id.tvTeamPosition).text =

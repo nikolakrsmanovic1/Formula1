@@ -18,6 +18,19 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:text="1" />
 
+    <ImageView
+        android:id="@+id/ivDriverPhoto"
+        android:layout_width="@dimen/list_photo_size"
+        android:layout_height="@dimen/list_photo_size"
+        android:layout_marginStart="@dimen/spacing_sm"
+        android:background="@drawable/bg_avatar"
+        android:clipToOutline="true"
+        android:contentDescription="@string/desc_driver_photo"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvPosition"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <TextView
         android:id="@+id/tvDriverName"
         style="@style/TextBodyLarge"
@@ -26,7 +39,7 @@
         android:layout_marginStart="@dimen/spacing_sm"
         android:layout_marginEnd="@dimen/spacing_md"
         app:layout_constraintEnd_toStartOf="@id/ivFavorite"
-        app:layout_constraintStart_toEndOf="@id/tvPosition"
+        app:layout_constraintStart_toEndOf="@id/ivDriverPhoto"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="Vozač 1" />
 
@@ -40,7 +53,7 @@
         android:layout_marginEnd="@dimen/spacing_md"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/ivFavorite"
-        app:layout_constraintStart_toEndOf="@id/tvPosition"
+        app:layout_constraintStart_toEndOf="@id/ivDriverPhoto"
         app:layout_constraintTop_toBottomOf="@id/tvDriverName"
         tools:text="Tim" />
 

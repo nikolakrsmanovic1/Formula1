@@ -24,6 +24,7 @@ class StandingsAdapter(
         val subtitle: TextView = view.findViewById(R.id.tvDriverTeam)
         val points: TextView = view.findViewById(R.id.tvPoints)
         val favoriteStar: View = view.findViewById(R.id.ivFavorite)
+        val photo: android.widget.ImageView = view.findViewById(R.id.ivDriverPhoto)
     }
 
     /** Menja prikazanu listu (vozaci ili timovi) i osvezava ekran. */
@@ -46,6 +47,9 @@ class StandingsAdapter(
         holder.title.text = item.title
         holder.subtitle.text = item.subtitle
         holder.points.text = pointsText(context, item.points)
+
+        // Slika vozaca ili logo tima, zavisno od taba
+        if (item.isDriver) holder.photo.showDriverPhoto(item.id) else holder.photo.showTeamLogo(item.id)
 
         // Zvezdica samo uz omiljenog vozaca (ne u listi timova)
         holder.favoriteStar.setVisible(item.isDriver && Favorites.getId(context) == item.id)

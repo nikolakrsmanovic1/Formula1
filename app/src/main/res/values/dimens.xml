@@ -42,6 +42,8 @@
     <dimen name="text_headline">28sp</dimen>
 
     <!-- Ekran vozaca -->
+    <dimen name="list_photo_size">44dp</dimen>
+    <dimen name="list_photo_placeholder_padding">8dp</dimen>
     <dimen name="driver_photo_size">130dp</dimen>
     <dimen name="driver_photo_padding">34dp</dimen>
     <dimen name="stat_card_padding">16dp</dimen>

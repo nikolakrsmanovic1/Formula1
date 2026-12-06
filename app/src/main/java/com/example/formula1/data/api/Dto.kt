@@ -27,6 +27,7 @@ data class RaceDto(
 
 data class SessionDto(val date: String?, val time: String?)
 data class CircuitDto(
+    val circuitId: String?,
     val circuitName: String?,
     @SerializedName("Location") val location: LocationDto?
 )

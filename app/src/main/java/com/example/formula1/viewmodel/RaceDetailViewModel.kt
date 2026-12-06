@@ -35,7 +35,8 @@ class RaceDetailViewModel(
                             name = race.name,
                             locality = race.locality,
                             country = race.country,
-                            sessions = race.sessions.map { SessionItem(it.type, formatSessionTime(it.startMillis)) }
+                            sessions = race.sessions.map { SessionItem(it.type, formatSessionTime(it.startMillis)) },
+                            circuitId = race.circuitId
                         )
                     )
                 }

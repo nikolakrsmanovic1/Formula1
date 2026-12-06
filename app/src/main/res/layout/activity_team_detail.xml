@@ -72,6 +72,7 @@
                 android:layout_width="@dimen/driver_photo_size"
                 android:layout_height="@dimen/driver_photo_size"
                 android:background="@drawable/bg_card"
+                android:clipToOutline="true"
                 android:contentDescription="@string/desc_team_logo"
                 android:padding="@dimen/driver_photo_padding"
                 android:src="@drawable/ic_trophy"

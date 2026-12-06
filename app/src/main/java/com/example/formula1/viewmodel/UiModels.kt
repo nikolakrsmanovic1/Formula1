@@ -39,7 +39,8 @@ data class RaceDetailInfo(
     val name: String,
     val locality: String,
     val country: String,
-    val sessions: List<SessionItem>
+    val sessions: List<SessionItem>,
+    val circuitId: String = ""
 )
 
 /** Tim sa svojim vozacima (ekran Tim). */
