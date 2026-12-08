@@ -64,6 +64,9 @@ data class TeamStats(
     val fastestLaps: Int
 )
 
+/** Omiljeni vozac jednog korisnika (cuva se u Firestore-u i lokalno). */
+data class FavoriteDriver(val id: String, val name: String)
+
 /** Vrsta greske pri ucitavanju podataka (ekran na osnovu nje bira poruku). */
 enum class ErrorKind { NETWORK, SERVER, UNKNOWN }
 
