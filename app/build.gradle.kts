@@ -46,6 +46,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
     // Mreza: Retrofit + Gson + OkHttp
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)

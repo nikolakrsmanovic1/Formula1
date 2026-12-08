@@ -6,6 +6,8 @@ import android.os.CountDownTimer
 import android.view.View
 import android.widget.TextView
 import androidx.activity.viewModels
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import androidx.appcompat.app.AppCompatActivity
 import com.example.formula1.data.ServiceLocator
 import com.example.formula1.viewmodel.HomeViewModel
@@ -64,6 +66,13 @@ class HomeActivity : AppCompatActivity() {
         super.onResume()
         // Omiljeni vozac se cuva u SharedPreferences, pa ga ViewModel-u javljamo pri svakom povratku
         viewModel.setFavoriteId(Favorites.getId(this))
+        // Pa proveravamo Firestore: ako je omiljeni vozac izabran na drugom uredjaju, osvezi ga
+        lifecycleScope.launch {
+            if (Favorites.sync(this@HomeActivity)) {
+                viewModel.setFavoriteId(Favorites.getId(this@HomeActivity))
+                renderFavorite()
+            }
+        }
     }
 
     override fun onStart() {

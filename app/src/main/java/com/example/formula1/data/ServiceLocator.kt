@@ -19,6 +19,12 @@ object ServiceLocator {
         )
     }
 
+    val favoriteRepository: com.example.formula1.data.favorite.FavoriteRepository by lazy {
+        com.example.formula1.data.favorite.FavoriteRepository(
+            com.example.formula1.data.favorite.FirestoreFavoriteDataSource()
+        )
+    }
+
     val repository: F1Repository by lazy {
         F1Repository(RemoteF1DataSource(JolpicaClient.api, store))
     }
