@@ -48,3 +48,19 @@ data class TeamProfile(
     val team: TeamStanding,
     val drivers: List<StandingItem>
 )
+
+/** Kako je vozac zavrsio trku (od toga zavisi sta se pise umesto broja mesta). */
+enum class ResultMarker { CLASSIFIED, RETIRED, DISQUALIFIED, NOT_STARTED, OTHER }
+
+/** Red u rezultatima trke. */
+data class ResultItem(
+    val driverId: String,
+    val position: Int,
+    val marker: ResultMarker,
+    val driverName: String,
+    val teamName: String,
+    val grid: Int,
+    val points: String,
+    /** Vreme/zaostatak ili razlog odustajanja. */
+    val detail: String
+)

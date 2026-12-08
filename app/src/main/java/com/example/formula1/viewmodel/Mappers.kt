@@ -2,6 +2,7 @@ package com.example.formula1.viewmodel
 
 import com.example.formula1.model.DriverStanding
 import com.example.formula1.model.Race
+import com.example.formula1.model.RaceResult
 import com.example.formula1.model.TeamStanding
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -41,4 +42,21 @@ internal fun TeamStanding.toStandingItem() = StandingItem(
     subtitle = nationality,
     points = points,
     isDriver = false
+)
+
+internal fun RaceResult.toResultItem() = ResultItem(
+    driverId = driverId,
+    position = position,
+    marker = when {
+        positionText.all { it.isDigit() } -> ResultMarker.CLASSIFIED
+        positionText == "R" -> ResultMarker.RETIRED
+        positionText == "D" || positionText == "E" -> ResultMarker.DISQUALIFIED
+        positionText == "W" || positionText == "F" -> ResultMarker.NOT_STARTED
+        else -> ResultMarker.OTHER
+    },
+    driverName = driverName,
+    teamName = teamName,
+    grid = grid,
+    points = points,
+    detail = time.ifBlank { status }
 )

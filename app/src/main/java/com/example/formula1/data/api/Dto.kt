@@ -93,3 +93,22 @@ data class SeasonsResponse(@SerializedName("MRData") val mrData: SeasonsMrData?)
 data class SeasonsMrData(@SerializedName("SeasonTable") val table: SeasonTableDto?)
 data class SeasonTableDto(@SerializedName("Seasons") val seasons: List<SeasonDto>?)
 data class SeasonDto(val season: String?)
+
+// --- Rezultati jedne trke ---
+data class ResultsResponse(@SerializedName("MRData") val mrData: ResultsMrData?)
+data class ResultsMrData(@SerializedName("RaceTable") val raceTable: ResultsRaceTable?)
+data class ResultsRaceTable(@SerializedName("Races") val races: List<ResultsRaceDto>?)
+data class ResultsRaceDto(@SerializedName("Results") val results: List<ResultDto>?)
+
+data class ResultDto(
+    val position: String?,
+    val positionText: String?,
+    val points: String?,
+    val grid: String?,
+    val laps: String?,
+    val status: String?,
+    @SerializedName("Driver") val driver: DriverDto?,
+    @SerializedName("Constructor") val constructor: ConstructorDto?,
+    @SerializedName("Time") val time: ResultTimeDto?
+)
+data class ResultTimeDto(val millis: String?, val time: String?)
