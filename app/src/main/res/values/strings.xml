@@ -115,6 +115,13 @@
     <string name="empty_standings">Trenutno nema podataka o poretku</string>
 
     <!-- Ucitavanje podataka sa interneta -->
+    <string name="results_title">Rezultati</string>
+    <string name="empty_results">Rezultati još nisu dostupni. Trka nije održana.</string>
+    <string name="result_subtitle_format">%1$s · Start: %2$d.</string>
+    <string name="result_marker_dnf">DNF</string>
+    <string name="result_marker_dsq">DSQ</string>
+    <string name="result_marker_dns">DNS</string>
+    <string name="result_marker_other">–</string>
     <string name="loading">Učitavanje…</string>
     <string name="stats_loading">Učitavam statistiku…</string>
     <string name="error_network">Nema veze sa internetom. Dodirni za ponovni pokušaj.</string>

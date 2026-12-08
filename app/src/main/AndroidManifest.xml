@@ -42,6 +42,9 @@
             android:name=".RaceDetailActivity"
             android:exported="false" />
         <activity
+            android:name=".ResultsActivity"
+            android:exported="false" />
+        <activity
             android:name=".DriverDetailActivity"
             android:exported="false" />
         <activity

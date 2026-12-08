@@ -3,7 +3,7 @@ package com.example.formula1
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
-import android.widget.Toast
+import android.content.Intent
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -23,6 +23,9 @@ class RaceDetailActivity : AppCompatActivity() {
         ViewModelFactory { RaceDetailViewModel(ServiceLocator.repository, round) }
     }
 
+    // Naziv trke (poznat kad se detalj ucita), prosledjuje se ekranu Rezultati
+    private var raceName: String = ""
+
     private val sessionRows = intArrayOf(
         R.id.sessionRow1, R.id.sessionRow2, R.id.sessionRow3, R.id.sessionRow4, R.id.sessionRow5
     )
@@ -35,8 +38,12 @@ class RaceDetailActivity : AppCompatActivity() {
         // Strelica nazad -> vraća na Raspored
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
 
+        // Dugme Rezultati otvara ekran sa plasmanom svih vozaca u ovoj trci
         findViewById<View>(R.id.btnResults).setOnClickListener {
-            Toast.makeText(this, R.string.toast_soon, Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, ResultsActivity::class.java)
+            intent.putExtra(ResultsActivity.EXTRA_RACE_NUMBER, round)
+            intent.putExtra(ResultsActivity.EXTRA_RACE_NAME, raceName)
+            startActivity(intent)
         }
 
         // Ako ucitavanje ne uspe, dodir na tekst ispod naslova pokusava ponovo
@@ -56,6 +63,7 @@ class RaceDetailActivity : AppCompatActivity() {
             is UiState.Success -> {
                 val race = state.data
                 title.text = race.name
+                raceName = race.name
                 findViewById<android.widget.ImageView>(R.id.imgTrack).showTrackImage(race.circuitId)
                 location.text = getString(R.string.detail_location_format, race.locality, race.country, race.round)
             }

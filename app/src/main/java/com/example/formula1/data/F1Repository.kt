@@ -5,6 +5,7 @@ import com.example.formula1.model.DataException
 import com.example.formula1.model.DriverStanding
 import com.example.formula1.model.DriverStats
 import com.example.formula1.model.Race
+import com.example.formula1.model.RaceResult
 import com.example.formula1.model.TeamStanding
 import com.example.formula1.model.TeamStats
 
@@ -17,6 +18,7 @@ class F1Repository(private val source: F1DataSource) {
     private val racesCache = TimedCache<List<Race>>(LIST_TTL_MILLIS)
     private val driversCache = TimedCache<List<DriverStanding>>(LIST_TTL_MILLIS)
     private val teamsCache = TimedCache<List<TeamStanding>>(LIST_TTL_MILLIS)
+    private val resultsCache = HashMap<Int, TimedCache<List<RaceResult>>>()
     private val driverStatsCache = HashMap<String, TimedCache<DriverStats>>()
     private val teamStatsCache = HashMap<String, TimedCache<TeamStats>>()
 
@@ -24,6 +26,12 @@ class F1Repository(private val source: F1DataSource) {
         racesCache.get() ?: source.races().also { racesCache.put(it) }
 
     suspend fun getRace(round: Int): Race? = getRaces().find { it.round == round }
+
+    /** Rezultati trke pamte se samo kad postoje (trka koja tek sledi nema rezultate). */
+    suspend fun getRaceResults(round: Int): List<RaceResult> {
+        val cache = resultsCache.getOrPut(round) { TimedCache(STATS_TTL_MILLIS) }
+        return cache.get() ?: source.raceResults(round).also { if (it.isNotEmpty()) cache.put(it) }
+    }
 
     suspend fun getDriverStandings(): List<DriverStanding> =
         driversCache.get() ?: source.driverStandings().also { driversCache.put(it) }
