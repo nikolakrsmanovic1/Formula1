@@ -3,6 +3,7 @@ package com.example.formula1.data.source
 import com.example.formula1.model.DriverStanding
 import com.example.formula1.model.DriverStats
 import com.example.formula1.model.Race
+import com.example.formula1.model.RaceResult
 import com.example.formula1.model.TeamStanding
 import com.example.formula1.model.TeamStats
 
@@ -15,6 +16,8 @@ interface F1DataSource {
     suspend fun races(): List<Race>
     suspend fun driverStandings(): List<DriverStanding>
     suspend fun teamStandings(): List<TeamStanding>
+    /** Rezultati jedne trke po redu plasmana; prazna lista ako trka nije odrzana. */
+    suspend fun raceResults(round: Int): List<RaceResult>
     suspend fun driverStats(driverId: String): DriverStats
     suspend fun teamStats(teamId: String): TeamStats
 

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:padding="@dimen/card_padding">
+
+    <TextView
+        android:id="@+id/tvResultPosition"
+        style="@style/TextTitle"
+        android:layout_width="@dimen/result_position_width"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="1" />
+
+    <ImageView
+        android:id="@+id/ivResultPhoto"
+        android:layout_width="@dimen/list_photo_size"
+        android:layout_height="@dimen/list_photo_size"
+        android:layout_marginStart="@dimen/spacing_sm"
+        android:background="@drawable/bg_avatar"
+        android:clipToOutline="true"
+        android:contentDescription="@string/desc_driver_photo"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvResultPosition"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvResultName"
+        style="@style/TextBodyLarge"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_sm"
+        android:layout_marginEnd="@dimen/spacing_md"
+        app:layout_constraintEnd_toStartOf="@id/tvResultDetail"
+        app:layout_constraintStart_toEndOf="@id/ivResultPhoto"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Vozač" />
+
+    <TextView
+        android:id="@+id/tvResultSubtitle"
+        style="@style/TextMuted"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_sm"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:layout_marginEnd="@dimen/spacing_md"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/tvResultPoints"
+        app:layout_constraintStart_toEndOf="@id/ivResultPhoto"
+        app:layout_constraintTop_toBottomOf="@id/tvResultName"
+        tools:text="Tim · Start: 1." />
+
+    <TextView
+        android:id="@+id/tvResultDetail"
+        style="@style/TextBodyLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="1:30:13.000" />
+
+    <TextView
+        android:id="@+id/tvResultPoints"
+        style="@style/TextMuted"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="25 bod." />
+</androidx.constraintlayout.widget.ConstraintLayout>

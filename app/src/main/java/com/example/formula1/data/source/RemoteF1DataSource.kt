@@ -6,12 +6,14 @@ import com.example.formula1.data.api.ConstructorStandingDto
 import com.example.formula1.data.api.DriverStandingDto
 import com.example.formula1.data.api.JolpicaApi
 import com.example.formula1.data.api.RaceDto
+import com.example.formula1.data.api.ResultDto
 import com.example.formula1.data.api.SessionDto
 import com.example.formula1.model.DataException
 import com.example.formula1.model.DriverStanding
 import com.example.formula1.model.DriverStats
 import com.example.formula1.model.ErrorKind
 import com.example.formula1.model.Race
+import com.example.formula1.model.RaceResult
 import com.example.formula1.model.RaceSession
 import com.example.formula1.model.SessionType
 import com.example.formula1.model.TeamStanding
@@ -51,6 +53,13 @@ class RemoteF1DataSource(
         api.getDriverStandings(LIMIT_ALL).mrData?.table?.lists.orEmpty()
             .firstOrNull()?.standings.orEmpty()
             .mapNotNull { it.toDriverStanding() }
+            .sortedBy { it.position }
+    }
+
+    override suspend fun raceResults(round: Int): List<RaceResult> = call {
+        api.getRaceResults(round, LIMIT_ALL).mrData?.raceTable?.races.orEmpty()
+            .firstOrNull()?.results.orEmpty()
+            .mapNotNull { it.toRaceResult() }
             .sortedBy { it.position }
     }
 
@@ -259,6 +268,21 @@ class RemoteF1DataSource(
             startMillis = start,
             sessions = sessions,
             circuitId = circuit?.circuitId.orEmpty()
+        )
+    }
+
+    private fun ResultDto.toRaceResult(): RaceResult? {
+        val id = driver?.driverId ?: return null
+        return RaceResult(
+            position = position?.toIntOrNull() ?: return null,
+            positionText = positionText.orEmpty(),
+            driverId = id,
+            driverName = "${driver.givenName.orEmpty()} ${driver.familyName.orEmpty()}".trim(),
+            teamName = constructor?.name.orEmpty(),
+            grid = grid?.toIntOrNull() ?: 0,
+            points = points.orEmpty(),
+            time = time?.time.orEmpty(),
+            status = status.orEmpty()
         )
     }
 

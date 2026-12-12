@@ -19,6 +19,13 @@ interface JolpicaApi {
     @GET("f1/current/constructorstandings.json")
     suspend fun getConstructorStandings(@Query("limit") limit: Int): ConstructorStandingsResponse
 
+    /** Rezultati jedne trke ove sezone (svi vozaci, od prvog do poslednjeg), npr. current/5/results.json. */
+    @GET("f1/current/{round}/results.json")
+    suspend fun getRaceResults(
+        @Path("round") round: Int,
+        @Query("limit") limit: Int
+    ): ResultsResponse
+
     /** Bilo koji upit cija nas zanima samo ukupna brojka (MRData.total), npr. drivers/alonso/results/1.json. */
     @GET("f1/{path}")
     suspend fun getTotal(

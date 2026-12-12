@@ -64,6 +64,21 @@ data class TeamStats(
     val fastestLaps: Int
 )
 
+/** Jedan red u rezultatima trke (jedan vozac). */
+data class RaceResult(
+    val position: Int,
+    /** "1", "2"... za klasifikovane, a slovo ("R", "D", "W"...) za one koji nisu zavrsili trku. */
+    val positionText: String,
+    val driverId: String,
+    val driverName: String,
+    val teamName: String,
+    val grid: Int,
+    val points: String,
+    /** Vreme (pobednik) ili zaostatak ("+5.123"); prazno ako vozac nije zavrsio. */
+    val time: String,
+    val status: String
+)
+
 /** Vrsta greske pri ucitavanju podataka (ekran na osnovu nje bira poruku). */
 enum class ErrorKind { NETWORK, SERVER, UNKNOWN }
 
