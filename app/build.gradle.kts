@@ -53,6 +53,9 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.material)
     testImplementation(libs.junit)
+    // Testovi: korutine (runTest), LiveData bez glavne niti (InstantTaskExecutorRule)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.androidx.arch.core.testing)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 }
