@@ -45,11 +45,10 @@
     <string name="profile_name">Ime korisnika</string>
     <string name="profile_email">ime@primer.com</string>
     <string name="setting_theme">Tema</string>
-    <string name="setting_theme_value">Svetla</string>
-    <string name="setting_language">Jezik</string>
-    <string name="setting_language_value">Srpski</string>
-    <string name="setting_notifications">Obaveštenja</string>
-    <string name="setting_notifications_value">Uključena</string>
+    <string name="theme_light">Svetla</string>
+    <string name="theme_dark">Tamna</string>
+    <string name="theme_system">Prema sistemu</string>
+    <string name="theme_dialog_title">Izaberi temu</string>
     <string name="btn_logout">Odjavi se</string>
     <string name="desc_avatar">Avatar korisnika</string>
 

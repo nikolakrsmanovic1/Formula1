@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Od Androida 8.1 mogu i ikonice navigacionog bara da se prilagode temi -->
+    <style name="Theme.Formula1" parent="Base.Theme.Formula1">
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+    </style>
+</resources>
