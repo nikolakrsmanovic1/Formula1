@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Formula1" parent="Theme.MaterialComponents.NoActionBar">
+    <style name="Base.Theme.Formula1" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/accent</item>
         <item name="colorPrimaryVariant">@color/accent</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="android:windowBackground">@color/screen_bg</item>
         <item name="android:statusBarColor">@color/screen_bg</item>
         <item name="android:navigationBarColor">@color/screen_bg</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
     </style>
+
+    <style name="Theme.Formula1" parent="Base.Theme.Formula1" />
 
     <style name="TextHeadline">
         <item name="android:textSize">@dimen/text_headline</item>

@@ -4,8 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.formula1.data.ServiceLocator
 import com.example.formula1.viewmodel.AuthViewModel
@@ -25,16 +25,11 @@ class ProfileActivity : AppCompatActivity() {
         // Strelica nazad -> vraća na Početnu
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
 
-        bindSetting(R.id.settingRow1, R.string.setting_theme, R.string.setting_theme_value)
-        bindSetting(R.id.settingRow2, R.string.setting_language, R.string.setting_language_value)
-        bindSetting(
-            R.id.settingRow3,
-            R.string.setting_notifications,
-            R.string.setting_notifications_value
-        )
+        // Tema: dodir otvara izbor Svetla / Tamna / Prema sistemu
+        findViewById<View>(R.id.settingRow1).setOnClickListener { showThemeDialog() }
 
         // Omiljeni vozac: otvara ga ako je izabran, a ako nije vodi na Poredak
-        findViewById<View>(R.id.settingRow4).setOnClickListener {
+        findViewById<View>(R.id.settingRow2).setOnClickListener {
             val favoriteId = Favorites.getId(this)
             if (favoriteId == null) {
                 startActivity(Intent(this, StandingsActivity::class.java))
@@ -62,18 +57,26 @@ class ProfileActivity : AppCompatActivity() {
     /** Osvezava red Omiljeni vozac kad se vratimo sa drugog ekrana. */
     override fun onResume() {
         super.onResume()
-        val row = findViewById<View>(R.id.settingRow4)
+        val themeRow = findViewById<View>(R.id.settingRow1)
+        themeRow.findViewById<TextView>(R.id.tvSettingTitle).setText(R.string.setting_theme)
+        themeRow.findViewById<TextView>(R.id.tvSettingValue).setText(ThemeSettings.get(this).labelRes)
+
+        val row = findViewById<View>(R.id.settingRow2)
         row.findViewById<TextView>(R.id.tvSettingTitle).setText(R.string.setting_favorite)
         row.findViewById<TextView>(R.id.tvSettingValue).text =
             Favorites.getName(this) ?: getString(R.string.setting_favorite_none)
     }
 
-    private fun bindSetting(rowId: Int, titleRes: Int, valueRes: Int) {
-        val row = findViewById<View>(rowId)
-        row.findViewById<TextView>(R.id.tvSettingTitle).setText(titleRes)
-        row.findViewById<TextView>(R.id.tvSettingValue).setText(valueRes)
-        row.setOnClickListener {
-            Toast.makeText(this, R.string.toast_soon, Toast.LENGTH_SHORT).show()
-        }
+    private fun showThemeDialog() {
+        val modes = ThemeMode.entries
+        val labels = modes.map { getString(it.labelRes) }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle(R.string.theme_dialog_title)
+            .setSingleChoiceItems(labels, modes.indexOf(ThemeSettings.get(this))) { dialog, which ->
+                dialog.dismiss()
+                // Primena teme sama ponovo iscrta ekran
+                ThemeSettings.set(this, modes[which])
+            }
+            .show()
     }
 }

@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="screen_bg">#15151E</color>
-    <color name="surface">#1F1F2B</color>
-    <color name="surface_raised">#2A2A3C</color>
-    <color name="ink">#FFFFFF</color>
-    <color name="muted">#A8A8BC</color>
-    <color name="line">#3A3A52</color>
-    <color name="divider">#34344A</color>
+    <!-- Svetla tema (podrazumevane vrednosti). Tamne vrednosti su u values-night/colors.xml -->
+    <color name="screen_bg">#F4F4F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_raised">#E9E9F1</color>
+    <color name="ink">#15151E</color>
+    <color name="muted">#6B6B80</color>
+    <color name="line">#D3D3DE</color>
+    <color name="divider">#DCDCE6</color>
     <color name="accent">#D80600</color>
-    <color name="accent_light">#FF6A63</color>
+    <color name="accent_light">#C20500</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="icon_bg_start">#262633</color>
